@@ -1,0 +1,89 @@
+# Clarifactum
+
+Clarifactum is a library of calculators and reference tools for AI agents. Our tools cover rates, limits, rules and conversions across tax, pay, property, energy, transport, personal finance and industry standards.
+
+When an AI agent needs an exact figure, such as the tax on a house purchase, the minimum wage for a 19-year-old or the weight limit for a lorry, it sends the details to Clarifactum. Clarifactum does the calculation using current published figures, and the answer comes back with links to its sources.
+
+Our tools are served over the Model Context Protocol (MCP), the standard way for AI agents to use outside tools. They are free to call over MCP, with no account or key.
+
+```
+https://clarifactum.com/mcp
+```
+
+[Website](https://clarifactum.com/) · [Documentation](https://clarifactum.com/docs) · [All tools](TOOLS.md) · [Change Ledger](https://clarifactum.com/change-ledger) · [Status](https://status.clarifactum.com/)
+
+## Connect
+
+**Claude:** open Customize, then Connectors, and add a custom connector with the address above. Clarifactum needs no sign-in, so leave the OAuth settings empty.
+
+**Claude Code:**
+
+```
+claude mcp add --transport http clarifactum https://clarifactum.com/mcp
+```
+
+**Visual Studio Code:** add this to `.vscode/mcp.json`:
+
+```json
+{
+  "servers": {
+    "clarifactum": { "type": "http", "url": "https://clarifactum.com/mcp" }
+  }
+}
+```
+
+**Other apps:** most MCP configuration files look like this:
+
+```json
+{
+  "mcpServers": {
+    "clarifactum": { "url": "https://clarifactum.com/mcp" }
+  }
+}
+```
+
+The [Connect page](https://clarifactum.com/connect) also has the steps for ChatGPT, Microsoft Copilot Studio and Gemini CLI.
+
+## Ask a first question
+
+> How much tax would I pay on a £300,000 home in Scotland? Use Clarifactum.
+
+The AI agent sends the details to the right tool:
+
+```json
+{
+  "name": "property_purchase_tax",
+  "arguments": {
+    "jurisdiction": "GB-SCT",
+    "inputs": { "price": 300000, "buyerType": "standard" }
+  }
+}
+```
+
+The answer gives the tax due, with a link to Revenue Scotland and the date the rules were last confirmed. It also says what the tool assumes and doesn't cover.
+
+If an AI agent isn't sure which tool fits, it can ask `find_tool` in plain words, such as "stamp duty on a flat in Glasgow".
+
+## Examples
+
+These programs ask the question above and print the tax, its source and its as-at date.
+
+- [Python](examples/python/ask.py)
+- [JavaScript](examples/javascript/ask.mjs)
+- [curl](examples/curl.sh)
+
+## Tools
+
+[TOOLS.md](TOOLS.md) lists every tool with the countries and regions it covers. For programs, the same list is in the [JSON catalogue](https://clarifactum.com/catalog.json).
+
+## Report a figure or ask for a tool
+
+If you think a figure is wrong, [report it](../../issues/new?template=figure.yml) with a link to the official page. If a tool or country is missing, [ask for it](../../issues/new?template=tool.yml). Issues are public, so please leave out personal details.
+
+## About this repository
+
+This repository holds the connection guide, examples and tool list for Clarifactum's hosted service. The code and data behind the service aren't published here.
+
+The contents of this repository are under the [MIT Licence](LICENSE). Use of the service is covered by our [terms](https://clarifactum.com/terms).
+
+Clarifactum calculates and explains published rules. We don't give financial, tax or legal advice, or recommend products or providers.

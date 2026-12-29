@@ -1,0 +1,15 @@
+name: Report a figure
+description: Tell us about a figure you think is wrong or out of date
+body:
+  - type: input
+    id: tool
+    attributes: { label: Tool and country or region, placeholder: "consumption_tax, Ireland" }
+    validations: { required: true }
+  - type: textarea
+    id: figure
+    attributes: { label: "What did Clarifactum answer, and what should it be?" }
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: Link to the official page }
+    validations: { required: true }

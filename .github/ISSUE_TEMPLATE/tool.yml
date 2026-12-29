@@ -1,0 +1,10 @@
+name: Ask for a tool
+description: Ask for a calculation, country or region we don't cover
+body:
+  - type: textarea
+    id: need
+    attributes: { label: "What should the tool work out, and for which country or region?" }
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: "Link to the official rules, if you have one" }
