@@ -6,6 +6,8 @@ When an AI agent needs an exact figure, such as the tax on a house purchase, the
 
 Our tools are served over the Model Context Protocol (MCP), the standard way for AI agents to use outside tools. They are free to call over MCP, with no account or key.
 
+Clarifactum is a hosted service and isn't open source. This repository holds the connection guide, working examples and tool list, and it's the place to report a figure or ask for a tool.
+
 ```
 https://clarifactum.com/mcp
 ```
@@ -60,7 +62,33 @@ The AI agent sends the details to the right tool:
 }
 ```
 
-The answer gives the tax due, with a link to Revenue Scotland and the date the rules were last confirmed. It also says what the tool assumes and doesn't cover.
+This is part of the answer, as returned on 29 December 2026:
+
+```json
+{
+  "result": {
+    "currency": "GBP",
+    "price": 300000,
+    "totalTax": 4600,
+    "bands": [
+      { "from": 0, "to": 145000, "rate": 0, "taxable": 145000, "tax": 0 },
+      { "from": 145000, "to": 250000, "rate": 0.02, "taxable": 105000, "tax": 2100 },
+      { "from": 250000, "to": 300000, "rate": 0.05, "taxable": 50000, "tax": 2500 }
+    ]
+  },
+  "provenance": {
+    "rulesAsAt": "2026-12-28",
+    "sources": [
+      {
+        "publisher": "Revenue Scotland",
+        "url": "https://revenue.scot/taxes/land-buildings-transaction-tax/residential-property"
+      }
+    ]
+  }
+}
+```
+
+The full answer also lists what the tool assumes and what it leaves out, such as linked transactions and leases.
 
 If an AI agent isn't sure which tool fits, it can ask `find_tool` in plain words, such as "stamp duty on a flat in Glasgow".
 
@@ -82,7 +110,7 @@ If you think a figure is wrong, [report it](../../issues/new?template=figure.yml
 
 ## About this repository
 
-This repository holds the connection guide, examples and tool list for Clarifactum's hosted service. The code and data behind the service aren't published here.
+Clarifactum is run by [Tey Bannerman](https://github.com/teybannerman). The tool list is updated from clarifactum.com each week by a scheduled job.
 
 The contents of this repository are under the [MIT Licence](LICENSE). Use of the service is covered by our [terms](https://clarifactum.com/terms).
 
