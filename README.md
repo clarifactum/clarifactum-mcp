@@ -34,6 +34,12 @@ claude mcp add --transport http clarifactum https://clarifactum.com/mcp
 }
 ```
 
+**Gemini CLI:** install this repository as an extension:
+
+```
+gemini extensions install https://github.com/clarifactum/clarifactum-mcp
+```
+
 **Cline:** open MCP Servers, then Remote Servers. Enter the name `clarifactum` and the address above, set the transport type to Streamable HTTP and choose Add Server. To use the settings file instead, add this:
 
 ```json
@@ -54,7 +60,7 @@ claude mcp add --transport http clarifactum https://clarifactum.com/mcp
 }
 ```
 
-The [Connect page](https://clarifactum.com/connect) also has the steps for ChatGPT, Microsoft Copilot Studio and Gemini CLI.
+The [Connect page](https://clarifactum.com/connect) also has the steps for ChatGPT and Microsoft Copilot Studio.
 
 ## Ask a first question
 
@@ -101,6 +107,18 @@ This is part of the answer, as returned on 29 December 2026:
 The full answer also lists what the tool assumes and what it leaves out, such as linked transactions and leases.
 
 If an AI agent isn't sure which tool fits, it can ask `find_tool` in plain words, such as "stamp duty on a flat in Glasgow".
+
+## Sources and testing
+
+Every figure we use comes from an official or recognised published source, and we confirm it against that source before it's used. Each answer names its sources and says what kind each one is, so an AI agent can tell a legal rate from a rule of thumb.
+
+Most tool pages also quote the law or guidance beside the figures. For example, the [page for buying a home in Scotland](https://clarifactum.com/tools/property-purchase-tax/scotland) quotes Revenue Scotland.
+
+We test every calculator against worked examples, including official ones where the publisher gives them. [How Clarifactum works](https://clarifactum.com/how-it-works) has more on both.
+
+## Privacy
+
+Our tools use the details in a question only to work out the answer, and we don't store them. They never need names or addresses, so please don't send any. If a search for a tool finds nothing, we keep its wording to see which tools are missing. The [privacy notice](https://clarifactum.com/privacy) sets out what we keep and for how long.
 
 ## Examples
 
