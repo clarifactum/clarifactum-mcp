@@ -34,6 +34,16 @@ claude mcp add --transport http clarifactum https://clarifactum.com/mcp
 }
 ```
 
+**Cline:** open MCP Servers, then Remote Servers. Enter the name `clarifactum` and the address above, set the transport type to Streamable HTTP and choose Add Server. To use the settings file instead, add this:
+
+```json
+{
+  "mcpServers": {
+    "clarifactum": { "type": "streamableHttp", "url": "https://clarifactum.com/mcp" }
+  }
+}
+```
+
 **Other apps:** most MCP configuration files look like this:
 
 ```json

@@ -1,0 +1,11 @@
+{
+  "name": "clarifactum",
+  "version": "1.0.0",
+  "description": "Verified calculators for AI agents, with sources and as-at dates on every answer.",
+  "mcpServers": {
+    "clarifactum": {
+      "type": "http",
+      "url": "https://clarifactum.com/mcp"
+    }
+  }
+}
